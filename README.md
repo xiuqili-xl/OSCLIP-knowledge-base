@@ -6,6 +6,8 @@ The README, currently, serves as a note taking document during development. It w
 
 ## Keep in mind
 
+* Social media in the footer (set up in config.yml) 
+* Google analytics (also set up in config.yml)
 * Copyright and licensing?
 * Have a section on how to contribute? Investigate automated workflow through github actions?
 
