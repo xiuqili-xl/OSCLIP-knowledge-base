@@ -167,12 +167,13 @@ img {
 //
 
 .wrapper-masthead {
+  background: #FEFBF3;        //header background color
+  border-bottom: 2.5px solid #FEFBF3;
   margin-bottom: 50px;
 }
 
 .masthead {
   padding: 20px 0;
-  border-bottom: 1px solid $lightGray;
 
   @include mobile {
     text-align: center;
@@ -339,9 +340,9 @@ nav {
 
 .wrapper-footer {
   margin-top: 50px;
-  border-top: 1px solid #ddd;
+  border-top: 2px solid #da523c;
   border-bottom: 1px solid #ddd;
-  background-color: $lightGray;
+  background-color: #FEFBF3;
 }
 
 footer {
