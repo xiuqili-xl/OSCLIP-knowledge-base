@@ -239,7 +239,8 @@ nav {
     font-size: 16px;
   }
 
-  a {
+  > a,
+  summary {
     margin-left: 20px;
     color: $darkGray;
     text-align: right;
@@ -249,6 +250,55 @@ nav {
     @include mobile {
       margin: 0 10px;
       color: $blue;
+    }
+  }
+
+  .nav-dropdown {
+    display: inline-block;
+    position: relative;
+
+    summary {
+      cursor: pointer;
+      list-style: none;
+
+      &::-webkit-details-marker {
+        display: none;
+      }
+
+      &::after {
+        display: inline-block;
+        margin-left: 0.35em;
+        vertical-align: 0.15em;
+        border: 0.3em solid transparent;
+        border-top: 0.36em solid currentColor;
+        border-bottom: 0;
+        content: "";
+      }
+    }
+
+    ul {
+      position: absolute;
+      right: 0;
+      z-index: 1;
+      width: 16rem;
+      max-width: calc(100vw - 2rem);
+      margin: 0;
+      padding: 0.25rem 0;
+      list-style: none;
+      text-align: left;
+      background: $white;
+      border: 1px solid $lightGray;
+
+      @include mobile {
+        right: auto;
+        left: 50%;
+        transform: translateX(-50%);
+      }
+    }
+
+    a {
+      display: block;
+      padding: 0.4rem 0.75rem;
     }
   }
 }

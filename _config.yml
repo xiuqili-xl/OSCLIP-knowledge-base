@@ -6,10 +6,12 @@
 name: OSCLIP Knowledge Base Project
 
 # Short bio or description (displayed in the header)
-description: Test site for now
+description: Test site for now...
 
-# URL of your avatar or profile pic (you could use your GitHub profile pic)
-avatar: https://raw.githubusercontent.com/xiuqili-xl/OSCLIP-knowledge-base/master/images/osclip-logo.png
+# Avatar or profile pic
+avatar: "/images/jekyll-logo.png"
+avatar_alt: "OSCLIP logo"
+avatar_url: https://osclip.org
 
 #
 # Flags below are optional

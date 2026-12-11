@@ -7,7 +7,7 @@ layout: default
   {% if page.resource_link and page.resource_link != empty %}
     <p><strong>Link:</strong> <a href="{{ page.resource_link | escape }}">{{ page.resource_link | escape }}</a></p>
   {% endif %}
-  <p><strong>Description:</strong>{{ page.description | escape }}</p>
+  <p><strong>Description:</strong> {{ page.description | escape }}</p>
   <p><strong>Access Notes:</strong> {{ page.access | escape }}</p>
 </section>
 

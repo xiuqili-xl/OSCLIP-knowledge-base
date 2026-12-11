@@ -2,8 +2,6 @@
 layout: resource
 permalink: /resources/credit/
 
-include: 
-
 resource_name: Contributor Role Taxonomy (CRediT)
 resource_link: https://credit.niso.org/
 

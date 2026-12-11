@@ -2,10 +2,11 @@
 layout: resource
 permalink: /resources/name-of-resource/
 
-include: 
+published: false           # change to true when ready to publish
+include: false
 
-resource_name: 
-resource_abbr: if needed
+resource_name: Resource Template
+resource_abbr:             # add if needed
 resource_link: 
 
 category: TBA

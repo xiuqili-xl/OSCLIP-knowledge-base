@@ -3,7 +3,7 @@
     <div class="wrapper-masthead">
       <div class="container">
         <header class="masthead clearfix">
-          <a href="{{ site.baseurl }}/" class="site-avatar"><img src="{{ site.avatar }}" /></a>
+          <a href="{{ site.avatar_url }}" class="site-avatar"><img src="{{ site.avatar | relative_url }}" alt="" /></a>
 
           <div class="site-info">
             <h1 class="site-name"><a href="{{ site.baseurl }}/">{{ site.name }}</a></h1>
@@ -12,7 +12,18 @@
 
           <nav>
             {% for item in site.data.nav %}
-              <a href="{{ site.baseurl }}{{ item.url_internal }}">{{ item.name | escape }}</a>
+              {% if item.subitem and item.subitem.size > 0 %}
+                <details class="nav-dropdown">
+                  <summary>{{ item.name | escape }}</summary>
+                  <ul>
+                    {% for subitem in item.subitem %}
+                      <li><a href="{{ subitem.url_internal | relative_url | escape }}">{{ subitem.name | escape }}</a></li>
+                    {% endfor %}
+                  </ul>
+                </details>
+              {% else %}
+                <a href="{{ item.url_internal | relative_url | escape }}">{{ item.name | escape }}</a>
+              {% endif %}
             {% endfor %}
           </nav>
         </header>
