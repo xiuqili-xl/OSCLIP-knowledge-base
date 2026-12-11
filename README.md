@@ -6,15 +6,20 @@ The README, currently, serves as a note taking document during development. It w
 
 ## Keep in mind
 
+* Google analytics in config.yml -- set up before user testing starts
 * Social media in the footer (set up in config.yml) 
 * Google analytics (also set up in config.yml)
 * Copyright and licensing?
 * Have a section on how to contribute? Investigate automated workflow through github actions?
+* Notes for maintainers: controlled vocabulary
+* Resources to add before user testing: Crossref, Datacite, 
 
 
 ## Reference 
 
 This site was built upon [barryclark/jekyll-now](https://github.com/barryclark/jekyll-now) -- MIT license. Full citation TBA
+
+Brendon's github repository with the prototype https://github.com/bhonick/osclip-knowledge-base-prototype
 
 
 ## Local deployment
@@ -23,7 +28,6 @@ This site was built upon [barryclark/jekyll-now](https://github.com/barryclark/j
 2. Serve the site by running `jekyll serve`
 3. View your website at http://127.0.0.1:4000/
 4. Commit any changes and push everything to the master branch of your GitHub user repository. GitHub Pages will then rebuild and serve your website
-
 
 
 ## Troubleshooting

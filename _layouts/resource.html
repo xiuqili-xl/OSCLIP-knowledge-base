@@ -1,0 +1,37 @@
+---
+layout: default
+---
+
+<section aria-labelledby="resource-info">
+  <h2 id="resource-info">General information</h2>
+  {% if page.resource_link and page.resource_link != empty %}
+    <p><strong>Link:</strong> <a href="{{ page.resource_link | escape }}">{{ page.resource_link | escape }}</a></p>
+  {% endif %}
+  <p><strong>Description:</strong>{{ page.description | escape }}</p>
+  <p><strong>Access Notes:</strong> {{ page.access | escape }}</p>
+</section>
+
+<section aria-labelledby="resource-tags">
+  <h2 id="resource-tags">Tags</h2>
+  <table class="resource-tags" aria-labelledby="resource-tags">
+    <tbody>
+      <tr>
+        <th scope="row">Category</th>
+        <td>{{ page.category | join: "; " | escape }}</td>
+      </tr>
+      <tr>
+        <th scope="row">Open science domain</th>
+        <td>{{ page.os_domain | join: "; " | escape }}</td>
+      </tr>
+      <tr>
+        <th scope="row">Resource type</th>
+        <td>{{ page.resource_type | join: "; " | escape }}</td>
+      </tr>
+      <tr>
+        <th scope="row">Intended audience</th>
+        <td>{{ page.intended_audience | join: "; " | escape }}</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+

@@ -1,0 +1,11 @@
+# This page contains the navigation links. Links in the menu bar will be displayed in the order they are listed here.
+# You can link to any page on the site.
+
+- name: Home
+  url_internal: /
+
+- name: Example
+  url_internal: /resources/turing-way
+
+- name: About
+  url_internal: /about

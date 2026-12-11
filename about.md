@@ -1,15 +1,12 @@
 ---
-layout: page
+layout: default
 title: About
 permalink: /about/
 ---
 
-Some information about you!
+Add information about this project, OSCLIP, contributors, and how to contribute. Potentially, splitting up into subpages.
 
-### More Information
+## Header 
 
-A place to include any other types of information that you'd like to include about yourself.
+Text
 
-### Contact me
-
-[email@domain.com](mailto:email@domain.com)

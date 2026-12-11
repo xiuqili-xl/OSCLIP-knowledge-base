@@ -28,11 +28,11 @@ baseurl: "/OSCLIP-knowledge-base"
 
 # Includes an icon in the footer for each username you enter
 footer-links:
-  dribbble:
+  github: xiuqili-xl/OSCLIP-knowledge-base
   email: osclip.open@gmail.com
+  dribbble:
   facebook:
   flickr:
-  github: xiuqili-xl/OSCLIP-knowledge-base
   instagram:
   linkedin:
   pinterest:
@@ -57,6 +57,18 @@ url:
 #
 
 permalink: /:title/
+
+collections:
+  resources:
+    output: true
+    permalink: /resources/:path/
+
+defaults:
+  - scope:
+      path: ""
+      type: resources
+    values:
+      layout: resource
 
 # The release of Jekyll Now that you're using
 version: v1.2.0
