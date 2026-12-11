@@ -9,7 +9,7 @@ name: OSCLIP Knowledge Base Project
 description: Test site for now...
 
 # Avatar or profile pic
-avatar: "/images/jekyll-logo.png"
+avatar: "/images/osclip-logo.png"
 avatar_alt: "OSCLIP logo"
 avatar_url: https://osclip.org
 

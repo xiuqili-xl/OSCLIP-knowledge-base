@@ -1,8 +1,8 @@
 # OSCLIP Knowledge Base Project
 
-This is a test website for the OSCLIP Knowledge Base Project. AKA, it's under development.
+This is a test website for the OSCLIP Knowledge Base Project. AKA, it's under active development.
 
-The README, currently, serves as a note taking document during development. It will be cleaned up later.
+This README file, currently, serves as a note taking document during development. It will be cleaned up later.
 
 ## Keep in mind
 
