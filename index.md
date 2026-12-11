@@ -2,7 +2,7 @@
 layout: default
 ---
 
-# This is the home page... 
+## This is the home page... 
 
 Cards will go here
 

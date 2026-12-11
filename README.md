@@ -22,24 +22,30 @@ This site was built upon [barryclark/jekyll-now](https://github.com/barryclark/j
 Brendon's github repository with the prototype https://github.com/bhonick/osclip-knowledge-base-prototype
 
 
-## Local deployment
+## Local preview
 
-1. Install Jekyll and plug-ins in one fell swoop using `gem install github-pages`. For more information about Jekyll installation see [installation instructions on the Jekyll website](https://jekyllrb.com/docs/installation/)
-2. Serve the site by running `jekyll serve`
-3. View your website at http://127.0.0.1:4000/
-4. Commit any changes and push everything to the master branch of your GitHub user repository. GitHub Pages will then rebuild and serve your website
+Use Ruby 3.3 with Bundler. The Gemfile pins the `github-pages` gem to the version in [GitHub Pages’ dependency list](https://pages.github.com/versions/), so the preview uses the Pages versions of Jekyll and its plugins.
+
+From the repository root, run:
+
+```sh
+bundle install
+JEKYLL_ENV=production bundle exec jekyll serve
+```
+
+Open [the local preview](http://127.0.0.1:4000/OSCLIP-knowledge-base/). Keep the repository path in the URL to match GitHub Pages. Restart the server after editing `_config.yml` so Jekyll reads the new settings.
 
 
 ## Troubleshooting
 
-### If `jekyll serve` fails after a macOS or Ruby upgrade
+### If `bundle exec jekyll serve` fails after a macOS or Ruby upgrade
 
 RubyGems may report that eventmachine is missing or that its native extensions aren’t built. From the same terminal where you run Jekyll, rebuild the affected gems for your active Ruby:
 
 ```
 gem pristine eventmachine --version 1.2.7
 gem pristine http_parser.rb --version 0.8.1
-jekyll serve
+JEKYLL_ENV=production bundle exec jekyll serve
 ```
 
 Use the versions shown in your error if they differ. If the `eventmachine` rebuild fails because it can’t find OpenSSL on a Homebrew setup, reinstall it with `gem install --user-install eventmachine -v 1.2.7 -- --with-openssl-dir="$(brew --prefix openssl@3)"`.
