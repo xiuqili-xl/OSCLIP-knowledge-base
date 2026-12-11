@@ -3,6 +3,10 @@ layout: default
 ---
 
 <article class="post">
+  {% if page.title and page.title != empty %}
+    <h1>{{ page.title | escape }}</h1>
+  {% endif %}
+
   <div class="entry">
     {{ content }}
   </div>

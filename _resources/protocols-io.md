@@ -18,7 +18,8 @@ intended_audience:
 
 description: Collaborative platform for creating, versioning, running, and sharing detailed research methods and protocols.
 
-access: TBA
+access: Free tier is limited for private protocols; paid plans may be costly; public protocols use CC BY; owned by Springer Nature.
 access_tag: 
-  - Free
+  - Free tier
+  - Subscription
 ---

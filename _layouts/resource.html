@@ -2,6 +2,11 @@
 layout: default
 ---
 
+{% assign page_heading = page.resource_name | default: page.title %}
+{% if page_heading and page_heading != empty %}
+  <h1>{{ page_heading | escape }}</h1>
+{% endif %}
+
 <section aria-labelledby="resource-info">
   <h2 id="resource-info">General information</h2>
   {% if page.resource_link and page.resource_link != empty %}

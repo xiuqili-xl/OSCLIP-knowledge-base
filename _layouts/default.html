@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html>
-  {% assign page_heading = page.resource_name | default: page.title %}
+  {% assign document_title = page.resource_name | default: page.title %}
   <head>
-    <title>{% if page_heading %}{{ page_heading | escape }} – {% endif %}{{ site.name }} – {{ site.description }}</title>
+    <title>{% if document_title %}{{ document_title | escape }} – {% endif %}{{ site.name }} – {{ site.description }}</title>
 
     {% include meta.html %}
 
@@ -20,9 +20,6 @@
     {% include header.html %}
 
     <div id="main" role="main" class="container">
-      {% if page_heading and page_heading != empty %}
-        <h1>{{ page_heading | escape }}</h1>
-      {% endif %}
       {{ content }}
     </div>
 
