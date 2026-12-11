@@ -3,6 +3,7 @@ layout: resource
 permalink: /resources/credit/
 
 resource_name: Contributor Role Taxonomy (CRediT)
+resource_name: CRediT
 resource_link: https://credit.niso.org/
 
 category: TBA

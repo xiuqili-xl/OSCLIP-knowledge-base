@@ -3,8 +3,57 @@ layout: default
 ---
 {{ content }}
 
-<div class="cards">
+<div class="resource-cards">
   {% for resource in site.resources %}
-  
+    {% if resource.published == false or resource.include == false %}
+      {% continue %}
+    {% endif %}
+
+    {% assign card_name = resource.resource_abbr | default: resource.resource_name %}
+    {% assign domains = resource.os_domains | default: resource.os_domain %}
+    <article class="resource-card">
+      <div id="resource-card-{{ forloop.index }}">
+        <h2 class="resource-card-title">
+          <a href="{{ resource.url | relative_url | escape }}"><span>{{ card_name | escape }}</span></a>
+        </h2>
+        <p class="resource-card-description">{{ resource.description | escape }}</p>
+        <ul class="resource-card-domains" aria-label="Open science domains" role="list">
+          {% for domain in domains %}
+            <li>{{ domain | escape }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+      <button type="button" class="resource-card-toggle" aria-expanded="false"
+        aria-controls="resource-card-{{ forloop.index }}" hidden>More</button>
+    </article>
   {% endfor %}
 </div>
+
+<script>
+  document.querySelectorAll('.resource-card').forEach((card) => {
+    const title = card.querySelector('.resource-card-title span');
+    const description = card.querySelector('.resource-card-description');
+    const domains = card.querySelector('.resource-card-domains');
+    const toggle = card.querySelector('.resource-card-toggle');
+    card.classList.add('is-collapsed');
+
+    function updateToggle() {
+      if (card.classList.contains('is-collapsed')) {
+        toggle.hidden = ![title, description, domains].some(
+          (element) => element.scrollHeight > element.clientHeight
+        );
+      }
+    }
+
+    toggle.addEventListener('click', () => {
+      const collapsed = card.classList.toggle('is-collapsed');
+      toggle.setAttribute('aria-expanded', String(!collapsed));
+      toggle.textContent = collapsed ? 'More' : 'Less';
+      updateToggle();
+    });
+
+    updateToggle();
+    const observer = new ResizeObserver(updateToggle);
+    observer.observe(card);
+  });
+</script>

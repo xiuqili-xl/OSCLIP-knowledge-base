@@ -1,8 +1,9 @@
 ---
-layout: default
+layout: home
 ---
 
-## This is the home page... 
+## We could add text to the top of home page if we want
 
-Cards will go here
+<br>
+
 
