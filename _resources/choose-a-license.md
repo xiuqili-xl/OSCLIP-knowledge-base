@@ -7,15 +7,15 @@ resource_abbr: Choose a License
 resource_link: https://choosealicense.com/
 
 category: Practical Guidance, Policies, and Evaluation
-os_domain: 
-  - Open Source
+os_domain:
+  - open-source
 
 resource_type:
-  - Tools and Platforms
+  - tool
 
 intended_audience:
-  - Researchers
-  - Research-support professionals
+  - researcher
+  - support
 
 description: Comparison resource explaining commonly used open-source software licenses and their permissions, conditions, and limitations.
 

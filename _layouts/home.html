@@ -10,7 +10,6 @@ layout: default
     {% endif %}
 
     {% assign card_name = resource.resource_abbr | default: resource.resource_name %}
-    {% assign domains = resource.os_domains | default: resource.os_domain %}
     <article class="resource-card">
       <div id="resource-card-{{ forloop.index }}">
         <h2 class="resource-card-title">
@@ -18,8 +17,8 @@ layout: default
         </h2>
         <p class="resource-card-description">{{ resource.description | escape }}</p>
         <ul class="resource-card-domains" aria-label="Open science domains" role="list">
-          {% for domain in domains %}
-            <li>{{ domain | escape }}</li>
+          {% for domain in resource.os_domain %}
+            <li>#{{ domain | escape }}</li>
           {% endfor %}
         </ul>
       </div>

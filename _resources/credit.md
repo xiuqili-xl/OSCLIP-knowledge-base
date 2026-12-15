@@ -7,17 +7,16 @@ resource_name: CRediT
 resource_link: https://credit.niso.org/
 
 category: TBA
-os_domain: 
-  - Open Publishing
+os_domain:
+  - open-publishing
 
 resource_type:
-  - Practical Guides
-  - Policies
+  - standard
 
 intended_audience:
-  - Researchers
-  - Publishers
-  - Research administrators
+  - researcher
+  - publisher
+  - administrator
 
 description: Community-developed taxonomy of 14 contributor roles for describing how individuals contributed to research outputs.
 

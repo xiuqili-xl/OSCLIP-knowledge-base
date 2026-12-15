@@ -7,16 +7,16 @@ resource_abbr: DOAJ
 resource_link: https://doaj.org/
 
 category: Discovery, Publishing, and Open Access
-os_domain: 
-  - Open Publishing
+os_domain:
+  - open-publishing
 
 resource_type:
-  - Tools and Platforms
+  - directory
 
 intended_audience:
-  - Researchers
-  - Librarians
-  - Research-support professionals
+  - researcher
+  - librarian
+  - support
 
 description: Global index of peer-reviewed open-access journals that meet DOAJ inclusion criteria.
 

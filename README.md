@@ -6,11 +6,11 @@ This README file, currently, serves as a note taking document during development
 
 ## Keep in mind
 
-* Google analytics in config.yml -- set up before user testing starts
-* Social media in the footer (set up in config.yml) 
-* Google analytics (also set up in config.yml)
+* Google analytics in config.yml -- set up in config file before user testing starts
+* Social media in the footer -- set up in config.yml
 * Copyright and licensing?
-* Have a section on how to contribute? Investigate automated workflow through github actions?
+* Have a section on how to contribute? (aka CONTRIBUTING.md) 
+    * Investigate automated workflow through GitHub actions for submitting new resources?
 * Notes for maintainers: controlled vocabulary
 * Resources to add before user testing: Crossref, Datacite, 
 

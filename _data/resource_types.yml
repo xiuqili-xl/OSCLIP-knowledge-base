@@ -1,0 +1,78 @@
+# This page contains the list of resource types used to tag resources.
+
+tool:
+  label: Tools and Platforms
+  description: Software or platform that enables research activities
+
+repository:
+  label: Repositories and Archives
+  description: Platforms or services for depositing, preserving, and sharing research outputs
+
+directory:
+  label: Directories and Registries
+  description: Lists of resources, services, or organizations relevant to open science
+
+guide:
+  label: Guides and Handbooks
+  description: Practical guidance, recommendations, and instructions
+
+training:
+  label: Educational and Training Materials
+  description: Courses, workshops, tutorials, and structured learning materials
+
+standard:
+  label: Standards and Frameworks
+  description: Established norms, principles, taxonomies, and conceptual frameworks
+
+policy:
+  label: Policies and Mandates
+  description: Formal requirements and institutional or funder policies
+
+template:
+  label: Templates and Checklists
+  description: Predefined formats, forms, or checklists to complete certain tasks
+
+publication:
+  label: Publications and Reports
+  description: Scholarly articles, white papers, reports relevant to open science
+
+community:
+  label: Communities and Networks
+  description: Groups, organizations, or networks that facilitate collaboration and knowledge sharing
+
+
+
+# The following came directly from the summer
+
+#guide:
+#  label: Practical Guides
+#  description: Guidance, recommendations, and instructions to support researchers with open science/open scholarship (data sharing, preprints, repositories, open methods, reproducibility, etc)
+
+#evidence:
+#  label: Advocacy/Evidence Resources
+#  description: Literature showing benefits of open science, materials useful for talking with faculty or administrators
+
+#policies:
+#  label: Policies and Institutional Examples
+#  description: Data sharing policies, institutional open scholarship statements
+
+#organizations:
+#  label: Organizations and Communities
+#  description: Open science organizations, professional groups, training communities
+
+#tools:
+#  label: Tools & Platforms
+#  description: Repositories, planning tools, open workflow tools, assessment tools
+
+#case-studies:
+#  label: Case Studies and Lessons Learned
+#  description: Successful examples, local implementation stories
+
+#evaluation:
+#  label: Evaluation Resources
+#  description: Rubrics, criteria for determining whether a resource is current, maintained, trustworthy, free, paid, or sustainable
+
+#other:
+#  label: Other
+#  description: Please describe!
+

@@ -1,0 +1,49 @@
+# This page contains the list of audiences used to tag resources.
+
+researcher:
+  label: Researchers
+  description: Researchers across disciplines and career stages
+
+student:
+  label: Students and Trainees
+  description: Undergraduate and graduate students, and other research trainees
+
+educator:
+  label: Educators and Trainers
+  description: Instructors, faculty reaching courses, and workshop facilitiators
+
+librarian:
+  label: Librarians
+  description: Academic, research, and scholary communication librarians
+
+data-steward:
+  label: Data Stewards and Curators
+  description: Research data management, curation, and preservation professionals
+
+developer:
+  label: Research Software Engineers
+  description: Developers and maintainers of reearch software and computational infastructure
+
+support:
+  label: Research Support Professionals
+  description: Open science specilialists, research consultants, and other research support staff
+
+administrator:
+  label: Research Administrators
+  description: Institutional research administrator, compliance, and grants management staff
+
+publisher:
+  label: Publishers and Editors
+  description: Scholarly publishers, journal editors, editorial staff, and other publishing professionals
+
+funder:
+  label: Research Funders
+  description: Funding agencies and grant program officers
+
+policymaker:
+  label: Policymakers
+  description: Indidivuals developing institutional, organizational, or governmental policies and mandates
+
+public:
+  label: Public and Community Participants
+  description: Citizen scientists, community partners, and other members of the public

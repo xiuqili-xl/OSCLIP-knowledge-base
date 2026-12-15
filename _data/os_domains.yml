@@ -1,0 +1,20 @@
+# This page contains the list of open science domains used to tag resources.
+
+open-data:
+  label: Open Data
+#  url: /domain/open-data/
+
+open-code:
+  label: Open Code
+
+open-source:
+  label: Open Source
+
+open-methods:
+  label: Open Methods
+
+open-publishing:
+  label: Open Publishing
+
+reproducibility:
+  label: Reproducibility

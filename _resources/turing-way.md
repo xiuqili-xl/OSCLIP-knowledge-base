@@ -2,26 +2,27 @@
 layout: resource
 permalink: /resources/turing-way/
 
-resource_name: The Turning Way
+resource_name: The Turing Way
 resource_link: https://book.the-turing-way.org/ 
 
 category: Training, Education, and Open Science Communities
 
 resource_type:
-  - Practical guides
-os_domain: 
-  - Open Data
-  - Open Code
-  - Open Methods
-  - Open Publishing
-  - Reproducibility
+  - guide
+
+os_domain:
+  - open-data
+  - open-code
+  - open-methods
+  - open-publishing
+  - reproducibility
 
 intended_audience:
-  - Researchers
-  - Instructors
-  - Librarians
-  - Policymakers
-  - Research-support professionals
+  - researcher
+  - educator
+  - librarian
+  - policymaker
+  - support
 
 description: Community-developed handbook for reproducible, ethical, inclusive, and collaborative data science and research
 

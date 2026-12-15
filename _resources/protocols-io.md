@@ -6,15 +6,14 @@ resource_name: Protocols.io
 resource_link: https://www.protocols.io/
 
 category: Research Workflow and Collaboration Tools
-os_domain: 
-  - Open Methods
+os_domain:
+  - open-methods
 
 resource_type:
-  - Research Workflow and Collaboration Tools
+  - tool
 
 intended_audience:
-  - Researchers
-  - Research-support professionals
+  - researcher
 
 description: Collaborative platform for creating, versioning, running, and sharing detailed research methods and protocols.
 

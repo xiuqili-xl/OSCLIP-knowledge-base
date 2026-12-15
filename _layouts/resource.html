@@ -26,15 +26,15 @@ layout: default
       </tr>
       <tr>
         <th scope="row">Open science domain</th>
-        <td>{{ page.os_domain | join: "; " | escape }}</td>
+        <td>{% include resource-labels.html ids=page.os_domain vocabulary=site.data.os_domains %}</td>
       </tr>
       <tr>
         <th scope="row">Resource type</th>
-        <td>{{ page.resource_type | join: "; " | escape }}</td>
+        <td>{% include resource-labels.html ids=page.resource_type vocabulary=site.data.resource_types %}</td>
       </tr>
       <tr>
         <th scope="row">Intended audience</th>
-        <td>{{ page.intended_audience | join: "; " | escape }}</td>
+        <td>{% include resource-labels.html ids=page.intended_audience vocabulary=site.data.audiences %}</td>
       </tr>
     </tbody>
   </table>
