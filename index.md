@@ -1,10 +1,8 @@
 ---
 layout: home
-title: Knowledge base
+title: Open Science Resources
 ---
 
-**We could add text to the top of home page if we want**
+A database developed by the community for the community.
 
-<br>
-
-
+Learn how [you can contribute]({{ '/about/' | relative_url }}).

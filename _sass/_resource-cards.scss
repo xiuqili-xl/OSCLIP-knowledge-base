@@ -1,14 +1,71 @@
+.resource-home {
+  padding: 0 1.5rem;
+
+  @media (max-width: 700px) {
+    padding: 0 0.5rem;
+  }
+}
+
+.resource-home-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem 2rem;
+  margin-bottom: 2.75rem;
+  color: #666;
+
+  @media (max-width: 700px) {
+    margin-bottom: 1.5rem;
+  }
+}
+
+.resource-home-intro {
+  h1 {
+    margin: 0 0 1.25rem;
+    font-size: clamp(2rem, 4vw, 2.75rem);
+    line-height: 1.15;
+
+    &::after {
+      display: block;
+      width: 6rem;
+      margin-top: 1.3rem;
+      border-bottom: 2px solid currentColor;
+      content: "";
+    }
+  }
+
+  p {
+    margin: 0.5rem 0 0;
+    font-size: clamp(1.125rem, 2.5vw, 1.625rem);
+    font-weight: bold;
+  }
+}
+
+.resource-home-count {
+  display: flex;
+  align-items: baseline;
+  gap: 0.875rem;
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: bold;
+  text-transform: uppercase;
+
+  strong {
+    font-size: 2.75rem;
+    line-height: 1;
+  }
+}
+
 .resource-cards {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: start;
   gap: 2rem;
-  padding: 0 1.5rem;
 
   @media (max-width: 700px) {
     grid-template-columns: minmax(0, 1fr);
     gap: 1rem;
-    padding: 0 0.5rem;
   }
 }
 

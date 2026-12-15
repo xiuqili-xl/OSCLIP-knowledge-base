@@ -1,31 +1,41 @@
 ---
 layout: default
 ---
-{{ content }}
+{% assign home_resources = site.resources | where_exp: "resource", "resource.published != false" | where_exp: "resource", "resource.include != false" %}
+{% assign resource_count = home_resources | size %}
 
-<div class="resource-cards">
-  {% for resource in site.resources %}
-    {% if resource.published == false or resource.include == false %}
-      {% continue %}
-    {% endif %}
+<div class="resource-home">
+  <header class="resource-home-header">
+    <div class="resource-home-intro">
+      <h1>{{ page.title | escape }}</h1>
+      {{ content }}
+    </div>
+    <p class="resource-home-count">
+      <strong>{{ resource_count }}</strong>
+      {% if resource_count == 1 %}Resource{% else %}Resources{% endif %}
+    </p>
+  </header>
 
-    {% assign card_name = resource.resource_abbr | default: resource.resource_name %}
-    <article class="resource-card">
-      <div id="resource-card-{{ forloop.index }}">
-        <h2 class="resource-card-title">
-          <a href="{{ resource.url | relative_url | escape }}"><span>{{ card_name | escape }}</span></a>
-        </h2>
-        <p class="resource-card-description">{{ resource.description | escape }}</p>
-        <ul class="resource-card-domains" aria-label="Open science domains" role="list">
-          {% for domain in resource.os_domain %}
-            <li>#{{ domain | escape }}</li>
-          {% endfor %}
-        </ul>
-      </div>
-      <button type="button" class="resource-card-toggle" aria-expanded="false"
-        aria-controls="resource-card-{{ forloop.index }}" hidden>More</button>
-    </article>
-  {% endfor %}
+  <div class="resource-cards">
+    {% for resource in home_resources %}
+      {% assign card_name = resource.resource_abbr | default: resource.resource_name %}
+      <article class="resource-card">
+        <div id="resource-card-{{ forloop.index }}">
+          <h2 class="resource-card-title">
+            <a href="{{ resource.url | relative_url | escape }}"><span>{{ card_name | escape }}</span></a>
+          </h2>
+          <p class="resource-card-description">{{ resource.description | escape }}</p>
+          <ul class="resource-card-domains" aria-label="Open science domains" role="list">
+            {% for domain in resource.os_domain %}
+              <li>#{{ domain | escape }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+        <button type="button" class="resource-card-toggle" aria-expanded="false"
+          aria-controls="resource-card-{{ forloop.index }}" hidden>More</button>
+      </article>
+    {% endfor %}
+  </div>
 </div>
 
 <script>
