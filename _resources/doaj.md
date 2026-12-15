@@ -2,6 +2,9 @@
 layout: resource
 permalink: /resources/doaj/
 
+published: true           # change to true when ready to publish
+include: true             # change to true when ready to include in home page cards
+
 resource_name: Directory of Open Access Journals (DOAJ)
 resource_abbr: DOAJ
 resource_link: https://doaj.org/

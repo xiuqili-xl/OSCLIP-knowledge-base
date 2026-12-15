@@ -2,6 +2,9 @@
 layout: resource
 permalink: /resources/turing-way/
 
+published: true           # change to true when ready to publish
+include: true             # change to true when ready to include in home page cards
+
 resource_name: The Turing Way
 resource_link: https://book.the-turing-way.org/ 
 

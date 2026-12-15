@@ -16,5 +16,8 @@ open-methods:
 open-publishing:
   label: Open Publishing
 
+open-peer-review:
+  label: Open Peer Review
+
 reproducibility:
   label: Reproducibility

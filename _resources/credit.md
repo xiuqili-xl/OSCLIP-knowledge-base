@@ -2,6 +2,9 @@
 layout: resource
 permalink: /resources/credit/
 
+published: true           # change to true when ready to publish
+include: true             # change to true when ready to include in home page cards
+
 resource_name: Contributor Role Taxonomy (CRediT)
 resource_name: CRediT
 resource_link: https://credit.niso.org/

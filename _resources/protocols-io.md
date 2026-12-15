@@ -2,6 +2,9 @@
 layout: resource
 permalink: /resources/protocols-io/
 
+published: true           # change to true when ready to publish
+include: true             # change to true when ready to include in home page cards
+
 resource_name: Protocols.io
 resource_link: https://www.protocols.io/
 

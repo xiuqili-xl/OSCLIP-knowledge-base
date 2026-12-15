@@ -2,6 +2,9 @@
 layout: resource
 permalink: /resources/choose-a-license/
 
+published: true           # change to true when ready to publish
+include: true             # change to true when ready to include in home page cards
+
 resource_name: Choose an Open Source License
 resource_abbr: Choose a License
 resource_link: https://choosealicense.com/
