@@ -10,16 +10,39 @@ layout: default
       <h1>{{ page.title | escape }}</h1>
       {{ content }}
     </div>
-    <p class="resource-home-count">
+    <p class="resource-home-count" role="status" aria-atomic="true">
       <strong>{{ resource_count }}</strong>
-      {% if resource_count == 1 %}Resource{% else %}Resources{% endif %}
+      <span>Resource{% unless resource_count == 1 %}s{% endunless %}</span>
     </p>
   </header>
+
+  <div class="resource-filters" role="search" hidden>
+    <input type="search" aria-label="search by keyword, audience, or tag" placeholder="search by keyword, audience, or tag">
+    <select aria-label="Browse by OS domains">
+      <option value="">BROWSE BY OS TAGS</option>
+      {% for domain in site.data.os_domains %}
+        <option value="{{ domain[0] | escape }}">#{{ domain[0] | escape }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="resource-empty" hidden>
+    No resources found. Try a different keyword or domain.
+    <button type="button">Clear filters</button>
+  </div>
 
   <div class="resource-cards">
     {% for resource in home_resources %}
       {% assign card_name = resource.resource_abbr | default: resource.resource_name %}
-      <article class="resource-card">
+      {% capture search_text %}
+        {{ resource.resource_name }} {{ resource.resource_abbr }} {{ resource.resource_link }}
+        {{ resource.category }} {{ resource.description }} {{ resource.access }}
+        {{ resource.access_tag | join: " " }} {{ resource.tags | join: " " }}
+        {% for type in resource.resource_type %}{{ type }} {{ site.data.resource_types[type].label }} {% endfor %}
+        {% for audience in resource.intended_audience %}{{ audience }} {{ site.data.audiences[audience].label }} {% endfor %}
+        {% for domain in resource.os_domain %}{{ domain }} {{ site.data.os_domains[domain].label }} {% endfor %}
+        {{ resource.content | markdownify | strip_html }}
+      {% endcapture %}
+      <article class="resource-card" data-search="{{ search_text | strip | jsonify | escape }}">
         <div id="resource-card-{{ forloop.index }}">
           <h2 class="resource-card-title">
             <a href="{{ resource.url | relative_url | escape }}"><span>{{ card_name | escape }}</span></a>
@@ -27,7 +50,7 @@ layout: default
           <p class="resource-card-description">{{ resource.description | escape }}</p>
           <ul class="resource-card-domains" aria-label="Open science domains" role="list">
             {% for domain in resource.os_domain %}
-              <li>#{{ domain | escape }}</li>
+              <li><a href="?domain={{ domain | url_encode }}" data-domain="{{ domain | escape }}">#{{ domain | escape }}</a></li>
             {% endfor %}
           </ul>
         </div>
@@ -38,31 +61,4 @@ layout: default
   </div>
 </div>
 
-<script>
-  document.querySelectorAll('.resource-card').forEach((card) => {
-    const title = card.querySelector('.resource-card-title span');
-    const description = card.querySelector('.resource-card-description');
-    const domains = card.querySelector('.resource-card-domains');
-    const toggle = card.querySelector('.resource-card-toggle');
-    card.classList.add('is-collapsed');
-
-    function updateToggle() {
-      if (card.classList.contains('is-collapsed')) {
-        toggle.hidden = ![title, description, domains].some(
-          (element) => element.scrollHeight > element.clientHeight
-        );
-      }
-    }
-
-    toggle.addEventListener('click', () => {
-      const collapsed = card.classList.toggle('is-collapsed');
-      toggle.setAttribute('aria-expanded', String(!collapsed));
-      toggle.textContent = collapsed ? 'More' : 'Less';
-      updateToggle();
-    });
-
-    updateToggle();
-    const observer = new ResizeObserver(updateToggle);
-    observer.observe(card);
-  });
-</script>
+<script defer src="{{ '/assets/js/home.js' | relative_url }}"></script>
