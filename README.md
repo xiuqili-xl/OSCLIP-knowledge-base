@@ -6,6 +6,9 @@ This README file, currently, serves as a note taking document during development
 
 ## Keep in mind
 
+* Look into [configuring issue template](https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/configuring-issue-templates-for-your-repository)
+    * Inputing new resource
+    * Updating or correcting an existing resource
 * Google analytics in config.yml -- set up in config file before user testing starts
 * Social media in the footer -- set up in config.yml
 * Copyright and licensing?
@@ -25,6 +28,8 @@ Brendon's github repository with the prototype https://github.com/bhonick/osclip
 ## Local development
 
 * Install Jekyll and plug-ins.
+    * Follow [installation instruction](https://jekyllrb.com/docs/installation/) on the Jekyll website to install Jekyll.
+    * Use `gem install github-pages` to install plug-ins in one fell swoop. This mirrors the plug-ins used by GitHub Pages on your local machine including Jekyll, Sass, etc.
 * Serve the site using `jekyll serve`
 * Open the local preview at http://127.0.0.1:4000/OSCLIP-knowledge-base/. Keep the repository path in the URL to match GitHub Pages. 
 * Restart the server after editing `_config.yml` so Jekyll reads the new settings.
