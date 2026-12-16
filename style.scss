@@ -51,6 +51,20 @@ h1 {
   }
 }
 
+.page-title {
+  margin: 0 0 1.25rem;
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  line-height: 1.15;
+
+  &::after {
+    display: block;
+    width: 6rem;
+    margin-top: 1.3rem;
+    border-bottom: 2px solid currentColor;
+    content: "";
+  }
+}
+
 h2 {
   font-size: 24px;
 }
@@ -208,6 +222,16 @@ img {
 }
 
 .site-name {
+  line-height: 1.7;
+
+  @include mobile {
+    line-height: 1.4;
+  }
+
+  a {
+    color: inherit;
+  }
+
   margin: 0;
   color: $darkGray;
   cursor: pointer;

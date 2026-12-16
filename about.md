@@ -4,11 +4,20 @@ title: About
 permalink: /about/
 ---
 
-# {{ page.title }}
+## About the Knowledge Base
 
-Add information about this project, OSCLIP, contributors, and how to contribute. Potentially, splitting up into subpages.
+* What is the OSCLIP Knowledge Base project?
+* Why are we building it?
+* Who is it for?
+* How are resources selected and organized?
+* Meet the contributor and how to contribute
 
-## Header 
 
-Text
+## About OSCLIP
 
+* What is OSCLIP? 
+* Mission and activities
+* How this project fits into its broader work? (link to OSF repository)
+* Links to learn more about OSCLIP
+
+<br>

@@ -1,21 +1,18 @@
 # This page contains the navigation links. Links in the menu bar will be displayed in the order they are listed here.
 # Use url_internal for a direct link or children for a dropdown of links.
 
-- name: Home
+- name: Resources
   url_internal: /
 
-- name: Examples
+- name: Updates
+  url_internal: /updates/
+
+- name: Get Involved
   subitem:
-    - name: The Turing Way
-      url_internal: /resources/turing-way/
-    - name: Choose a License
-      url_internal: /resources/choose-a-license/
-    - name: CRediT
-      url_internal: /resources/credit/
-    - name: DOAJ
-      url_internal: /resources/doaj/
-    - name: Protocols.io
-      url_internal: /resources/protocols-io/
+    - name: Meet our contributors
+      url_internal: /contributors/
+    - name: Learn how to contribute
+      url_internal: /contribute-how/
 
 - name: About
   url_internal: /about
