@@ -1,0 +1,62 @@
+name: Update or correct a resource
+description: Report a broken link, outdated information, or another issue with an existing OSCLIP entry.
+title: "[Resource update] "
+labels: ["resource update"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping keep the OSCLIP Knowledge Base accurate!
+        You can report a problem even if you don’t know the fix.
+
+  - type: input
+    id: resource
+    attributes:
+      label: Resource name or OSCLIP page URL
+      description: Which entry needs an update?
+    validations:
+      required: true
+
+  - type: dropdown
+    id: update_type
+    attributes:
+      label: Type of update
+      description: Select all that apply.
+      multiple: true
+      options:
+        - Broken or incorrect link
+        - Resource name or description
+        - Resource type or classification
+        - Open science domain
+        - Intended audience
+        - Access, pricing, or licensing
+        - Resource discontinued or no longer available
+        - Typo or formatting error
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: What needs to be changed?
+      description: For example, which link is broken or which information is out of date?
+    validations:
+      required: true
+
+  - type: textarea
+    id: correction
+    attributes:
+      label: Suggested correction
+      description: Share a replacement link or revised wording if you have one.
+
+  - type: input
+    id: reference
+    attributes:
+      label: Supporting link or reference
+      description: Where can we verify the change?
+
+  - type: textarea
+    id: additional_info
+    attributes:
+      label: Additional information

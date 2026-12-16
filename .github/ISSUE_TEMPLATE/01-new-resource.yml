@@ -1,0 +1,121 @@
+name: Suggest a new resource
+description: Recommend an open science resource for the OSCLIP Knowledge Base.
+title: "[New resource] "
+labels: ["new resource"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping expand the OSCLIP Knowledge Base! Please suggest one resource per issue.
+        Our team will review your suggestion. Feel free to skip any optional questions.
+
+  - type: input
+    id: resource_name
+    attributes:
+      label: Resource name
+      description: Use the name shown on the resource’s website.
+    validations:
+      required: true
+
+  - type: input
+    id: resource_link
+    attributes:
+      label: Resource URL
+      description: Link to the official website or a permanent page for the resource.
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Resource description
+      description: In a sentence or two, what does the resource help people do?
+    validations:
+      required: true
+
+  # Keep options in sync with _data/resource_types.yml.
+  - type: dropdown
+    id: resource_type
+    attributes:
+      label: Resource type
+      description: Select all that apply.
+      multiple: true
+      options:
+        - Tools and Platforms
+        - Repositories and Archives
+        - Directories and Registries
+        - Guides and Handbooks
+        - Educational and Training Materials
+        - Standards and Frameworks
+        - Policies and Mandates
+        - Templates and Checklists
+        - Publications and Reports
+        - Communities and Networks
+        - Other / Unsure
+
+  # Keep options in sync with _data/os_domains.yml.
+  - type: dropdown
+    id: os_domain
+    attributes:
+      label: Open science domain
+      description: Select all that apply.
+      multiple: true
+      options:
+        - Open Data
+        - Open Code
+        - Open Source
+        - Open Methods
+        - Open Publishing
+        - Open Peer Review
+        - Reproducibility
+        - Other / Unsure
+
+  # Keep options in sync with _data/audiences.yml.
+  - type: dropdown
+    id: intended_audience
+    attributes:
+      label: Intended audience
+      description: Select all that apply.
+      multiple: true
+      options:
+        - Researchers
+        - Students and Trainees
+        - Educators and Trainers
+        - Librarians
+        - Data Stewards and Curators
+        - Research Software Engineers
+        - Research Support Professionals
+        - Research Administrators
+        - Publishers and Editors
+        - Research Funders
+        - Policymakers
+        - Public and Community Participants
+        - Other / Unsure
+
+  - type: textarea
+    id: access
+    attributes:
+      label: Access and licensing
+      description: Mention any fees, registration requirements, institutional access restrictions, or licenses you know about.
+
+  - type: textarea
+    id: recommendation
+    attributes:
+      label: Why do you recommend this resource?
+      description: An example of how it supports open science would be helpful.
+
+  - type: textarea
+    id: additional_info
+    attributes:
+      label: Additional information
+      description: If you have a personal or professional connection to the resource, please describe it here. You can also add any other context.
+
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Before submitting
+      options:
+        - label: I checked the OSCLIP Knowledge Base and did not find this resource listed.
+          required: true
+        - label: I disclosed any personal or professional connection to this resource above, or I have no such connection.
+          required: true
