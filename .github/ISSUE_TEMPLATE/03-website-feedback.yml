@@ -74,8 +74,8 @@ body:
         If you're suggesting an improvement, it would be helpful to know: 
         - What would you like to see changed or added? 
         - How would this improve your experience or help other users?
-      validations:
-        required: true
+    validations:
+      required: true
 
   - type: textarea
     id: additional_info
