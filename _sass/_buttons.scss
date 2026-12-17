@@ -1,0 +1,24 @@
+a.button {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-sm;
+  max-width: 100%;
+  padding: $space-md $paragraph-gap;
+  border-radius: .375rem;
+  background-color: #176961;
+  color: $white;
+  font-size: $meta-size;
+  font-weight: 600;
+  line-height: 1.4;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+
+  &:hover, &:focus-visible {
+    background-color: #104e48;
+  }
+
+  &:focus-visible {
+    outline: 3px solid $darkerGray;
+    outline-offset: 3px;
+  }
+}
