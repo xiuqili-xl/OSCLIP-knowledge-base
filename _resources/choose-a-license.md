@@ -20,7 +20,7 @@ intended_audience:
   - researcher
   - support
 
-description: Comparison resource explaining commonly used open-source software licenses and their permissions, conditions, and limitations.
+description: Resource explaining and comparing commonly used open-source software licenses and their permissions, conditions, and limitations.
 
 access: Free to use; users still need to determine which license is appropriate for their work and institutional context.
 access_tag: 

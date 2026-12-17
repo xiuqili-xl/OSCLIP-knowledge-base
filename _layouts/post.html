@@ -31,6 +31,7 @@ layout: default
 
   {% assign updated = page.post_updated | default: page.date %}
   {% assign tags = page.post_tags | join: ", " | strip %}
+  
   {% capture related_links -%}
     {% assign separator = "" -%}
     {% for slug in page.post_resources -%}
@@ -41,19 +42,23 @@ layout: default
       {% endif -%}
     {% endfor -%}
   {%- endcapture %}
-  <dl class="post-metadata">
+  
+  <dl class="metadata-box">
     {% if tags != empty %}
       <dt>Tags</dt>
       <dd class="post-tags">{{ tags | escape }}</dd>
     {% endif %}
+    
     {% if related_links != empty %}
       <dt>Related resources</dt>
       <dd>{{ related_links }}</dd>
     {% endif %}
+    
     <dt>Last updated</dt>
     <dd><time datetime="{{ updated | date: '%Y-%m-%d' }}">{{ updated | date: "%b %-d, %Y" }}</time></dd>
   </dl>
 
   <a class="back-link" href="{{ '/updates/' | relative_url }}">&larr; Back to Updates</a>
   {% include disqus.html %}
+
 </article>

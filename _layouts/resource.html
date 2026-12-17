@@ -18,26 +18,21 @@ layout: default
 
 <section aria-labelledby="resource-tags">
   <h2 id="resource-tags">Tags</h2>
-  <table class="resource-tags" aria-labelledby="resource-tags">
-    <tbody>
-      <tr>
-        <th scope="row">Category</th>
-        <td>{{ page.category | join: "; " | escape }}</td>
-      </tr>
-      <tr>
-        <th scope="row">Open science domain</th>
-        <td>{% include resource-labels.html ids=page.os_domain vocabulary=site.data.os_domains %}</td>
-      </tr>
-      <tr>
-        <th scope="row">Resource type</th>
-        <td>{% include resource-labels.html ids=page.resource_type vocabulary=site.data.resource_types %}</td>
-      </tr>
-      <tr>
-        <th scope="row">Intended audience</th>
-        <td>{% include resource-labels.html ids=page.intended_audience vocabulary=site.data.audiences %}</td>
-      </tr>
-    </tbody>
-  </table>
+  
+  <dl class="metadata-box">
+    <dt>Category</dt>
+    <dd>{{ page.category | join: "; " | escape }}</dd>
+
+    <dt>Open science domain</dt>
+    <dd>{% include resource-labels.html ids=page.os_domain vocabulary=site.data.os_domains %}</dd>
+
+    <dt>Resource type</dt>
+    <dd>{% include resource-labels.html ids=page.resource_type vocabulary=site.data.resource_types %}</dd>
+
+    <dt>Intended audience</dt>
+    <dd>{% include resource-labels.html ids=page.intended_audience vocabulary=site.data.audiences %}</dd>
+  </dl>
+
 </section>
 
 <a class="back-link" href="{{ '/' | relative_url }}">&larr; Back to Resources</a>

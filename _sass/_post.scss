@@ -1,9 +1,7 @@
-.post-byline, .post-metadata {
+.post-byline {
   font-size: $meta-size;
   line-height: 1.4;
-}
 
-.post-byline {
   font-weight: 500;
   color: $gray;
   margin: 0 0 $card-gap;
@@ -23,22 +21,6 @@
   }
 }
 
-.post-metadata {
-  display: grid;
-  grid-template-columns: max-content minmax(0, 1fr);
-  gap: $space-md $section-gap;
+.post .metadata-box {
   margin-top: $major-gap;
-  padding: $card-gap;
-  background: #fcfaf3;
-  border: 1px solid #929292;
-  border-radius: $space-lg;
-
-  dt { font-weight: 700; }
-
-  @include mobile {
-    grid-template-columns: minmax(0, 1fr);
-    gap: $space-xs;
-    padding: $space-lg;
-    dd + dt { margin-top: $space-md; }
-  }
 }
