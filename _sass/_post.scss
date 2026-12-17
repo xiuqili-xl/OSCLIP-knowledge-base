@@ -1,83 +1,19 @@
-.post {
-  max-width: 900px;
-  margin: 0 auto;
-  overflow-wrap: anywhere;
-
-  > h1 {                                   // Post title
-    font-family: $helveticaNeue;
-    font-size: 35px;
-    font-weight: 700;
-    line-height: 1.5;
-    color: #222;
-    margin: 1em 0 15px;
-  }
-
-  // Main text
-  .entry {
-    font-family: $helvetica;
-    font-size: 18px;
-    font-weight: 400;
-    line-height: 1.65;
-    color: #333;
-
-    // Section headings
-    h2 {
-      font-family: $helveticaNeue;
-      font-size: 24px;
-      font-weight: 700;
-      line-height: 1.4;
-      color: #222;
-      margin: 1.5em 0 0.5em;
-    }
-
-    // Paragraph spacing
-    p {
-      font-size: 20px;
-      font-weight: 400;
-      line-height: 1.4;
-      margin: 1.25rem 0;
-    }
-  }
-
-  blockquote {
-    margin: 1.8em .8em;
-    border-left: 2px solid $gray;
-    padding: 0.1em 1em;
-    color: $gray;
-    font-size: 22px;
-    font-style: italic;
-  }
-
-  .comments {
-    margin-top: 10px;
-  }
-
-  .read-more {
-    text-transform: uppercase;
-    font-size: 15px;
-  }
+.post-byline, .post-metadata {
+  font-size: $meta-size;
+  line-height: 1.4;
 }
 
-.post-byline {                             // Author and date of the post
-  font-family: $helvetica;
-  font-size: 21px;
-  font-weight: 600;
-  font-style: normal;
-  line-height: 1.2;
-  color: #606060;
-  margin: 0 0 1.75rem;
+.post-byline {
+  font-weight: 500;
+  color: $gray;
+  margin: 0 0 $card-gap;
 
-  time {
-    white-space: nowrap;
-    font-style: normal;
-    font-weight: 400;
-  }
+  time { white-space: nowrap; }
 }
 
 .post-image {
   width: fit-content;
   max-width: 100%;
-  margin: 0 auto 2rem;
 
   img {
     display: block;
@@ -85,72 +21,31 @@
     height: auto;
     width: auto;
   }
-
-  figcaption {
-    margin-top: .4rem;
-    color: #606060;
-    font-size: 1rem;
-
-    p { margin: 0; }
-  }
 }
 
 .post-metadata {
   display: grid;
   grid-template-columns: max-content minmax(0, 1fr);
-  gap: .75rem 2rem;
-  margin-top: 2.5rem;
-  padding: 1.25rem 1.5rem;
+  gap: $space-md $section-gap;
+  margin-top: $major-gap;
+  padding: $card-gap;
   background: #fcfaf3;
   border: 1px solid #929292;
-  border-radius: 1rem;
+  border-radius: $space-lg;
 
-  // General typography
-  font-family: $helvetica;
-  font-size: 19px;
-  line-height: 1.5;
-  color: #333;
+  dt { font-weight: 700; }
 
-  // Metadata labels
-  dt {
-    font-weight: 700;
-    font-size: 19px;
-  }
-
-  // Metadata values
-  dd {
-    font-weight: 400;
-    font-size: 19px;
-  }
-
-  @media (max-width: 600px) {
+  @include mobile {
     grid-template-columns: minmax(0, 1fr);
-    gap: .25rem;
-    padding: 1rem;
-
-    dd + dt { margin-top: .75rem; }
+    gap: $space-xs;
+    padding: $space-lg;
+    dd + dt { margin-top: $space-md; }
   }
 }
 
-.post-back {                             // "Back to updates" link
+.post-back {
   display: inline-block;
-
-  // Typography
-  font-size: 24px;
-  font-weight: 550;
-  font-style: normal;
-  letter-spacing: 0.02em;
-  color: #00798b;
-  text-decoration: none;
-
-  // Spacing
-  margin-top: 5rem;
-  margin-bottom: 0.5rem;
-  margin-left: 0;
-
-  // Hover effect
-  &:hover {
-    color: #1b3050;
-    text-decoration: underline;
-  }
+  font-weight: 500;
+  margin-top: $major-gap;
+  @include mobile { margin-top: $section-gap; }
 }

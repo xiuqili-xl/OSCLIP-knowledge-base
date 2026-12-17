@@ -1,0 +1,48 @@
+.resource-cards, .update-cards {
+  display: grid;
+  gap: $card-gap;
+  @media (max-width: 700px) { gap: $space-lg; }
+}
+
+.resource-card, .update-card-link {
+  padding: $card-gap;
+  background: #fefaf2;
+  color: $darkGray;
+  border: 1px solid #929292;
+  border-radius: $space-lg;
+  box-shadow: 0 4px 5px rgba(0, 0, 0, .18);
+  overflow-wrap: anywhere;
+
+  &:hover, &:focus-within {
+    text-decoration: none;
+    border-color: #1b3050;
+    box-shadow: 0 5px 10px rgba(0, 0, 0, .24);
+  }
+
+  @media (max-width: 700px) { padding: $space-lg; }
+}
+
+.resource-card-title, .update-card-body h2 {
+  margin: 0;
+  @include responsive-size(1.625rem, 1.375rem);
+}
+
+.resource-card-description, .update-card-body p {
+  margin: $space-md 0 $space-lg;
+  line-height: 1.45;
+  @include responsive-size($summary-size, $meta-size);
+}
+
+.resource-card.is-collapsed .resource-card-title span,
+.resource-card.is-collapsed .resource-card-description,
+.update-card-body p {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.resource-card-domains, .update-card-tags > span, .post-tags {
+  font: 600 #{$meta-size}/1.4 $tag-font;
+  color: $link-color;
+}

@@ -44,7 +44,7 @@ layout: default
   <dl class="post-metadata">
     {% if tags != empty %}
       <dt>Tags</dt>
-      <dd>{{ tags | escape }}</dd>
+      <dd class="post-tags">{{ tags | escape }}</dd>
     {% endif %}
     {% if related_links != empty %}
       <dt>Related resources</dt>

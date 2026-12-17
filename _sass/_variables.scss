@@ -25,3 +25,27 @@ $georgia: Georgia, serif;
     @content;
   }
 }
+
+// Shared type and layout scales. Rem values respect browser font preferences.
+$body-size: 1.25rem;
+$summary-size: 1.125rem;
+$meta-size: 1rem;
+$caption-size: .875rem;
+$tag-font: "Courier New", Courier, monospace;
+$link-color: #00798b;
+$browse-width: 75rem;
+$reading-width: 56.25rem;
+$space-xs: .25rem;
+$space-sm: .5rem;
+$space-md: .75rem;
+$space-lg: 1rem;
+$paragraph-gap: 1.25rem;
+$card-gap: 1.5rem;
+$section-gap: 2rem;
+$major-gap: 3rem;
+$page-gap: 4rem;
+
+@mixin responsive-size($desktop, $small) {
+  font-size: $desktop;
+  @include mobile { font-size: $small; }
+}

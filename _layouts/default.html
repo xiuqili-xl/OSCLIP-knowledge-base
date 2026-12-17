@@ -19,9 +19,13 @@
   <body>
     {% include header.html %}
 
-    <div id="main" role="main" class="container">
-      {% if page.layout == "default" or page.layout == "home" or page.layout == "updates" %}
-        <h1 class="page-title">{{ page.title | escape }}</h1>
+    {% assign browsing = false %}
+    {% if page.layout == "home" or page.layout == "updates" %}
+      {% assign browsing = true %}
+    {% endif %}
+    <div id="main" role="main" class="container{% unless browsing %} reading{% endunless %}">
+      {% if browsing or page.layout == "default" %}
+        <h1{% unless page.url == "/404.html" %} class="page-title"{% endunless %}>{{ page.title | escape }}</h1>
       {% endif %}
       {{ content }}
     </div>

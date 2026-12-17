@@ -17,99 +17,18 @@ html {
   font-size: 100%;
 }
 
-body {
-	background: #fefcf7;
-  font: 18px/1.4 $helvetica;
-  color: $darkGray;
-}
+@import "typography";
 
 .container {
   margin: 0 auto;
-  max-width: 1200px;         //original: 740px
-  padding: 0 10px;
+  max-width: $browse-width;
+  padding: 0 $space-lg;
   width: 100%;
 }
 
-h1, h2, h3, h4, h5, h6 {
-  font-family: $helveticaNeue;
-  color: $darkerGray;
-  font-weight: bold;
-
-  line-height: 1.7;
-  margin: 1em 0 15px;
-  padding: 0;
-
-  @include mobile {
-    line-height: 1.4;
-  }
-}
-
-h1 {
-  font-size: 30px;
-  a {
-    color: inherit;
-  }
-}
-
-.page-title {
-  margin: 0 0 1.25rem;
-  font-size: clamp(1.75rem, 4vw, 2.5rem);
-  line-height: 1.15;
-
-  &::after {
-    display: block;
-    width: 6rem;
-    margin-top: 1.3rem;
-    border-bottom: 2px solid currentColor;
-    content: "";
-  }
-}
-
-h2 {
-  font-size: 24px;
-}
-
-h3 {
-  font-size: 20px;
-}
-
-h4 {
-  font-size: 18px;
-  color: $gray;
-}
-
-p {
-  margin: 15px 0;
-}
-
-a {
-  color: #00798b;                    //hyperlink color
-  text-decoration: none;
-	cursor: pointer;
-  &:hover, &:active {
-    color: #00798b;
-  }
-}
-
-ul, ol {
-  margin: 15px 0;
-  padding-left: 30px;
-}
-
-ul {
-  list-style-type: disc;
-}
-
-ol {
-  list-style-type: decimal;
-}
-
-ol ul, ul ol, ul ul, ol ol {
-  margin: 0;
-}
-
-ul ul, ol ul {
-  list-style-type: circle;
+.reading {
+  max-width: $reading-width;
+  overflow-wrap: anywhere;
 }
 
 em, i {
@@ -129,17 +48,15 @@ img {
   max-width: none;
 }
 
-.date {
-  font-style: italic;
-  color: $gray;
-}
-
 .resource-tags {
   width: 100%;
-  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: $meta-size;
+  line-height: 1.4;
 
   th, td {
-    padding: 8px 12px;
+    padding: $space-sm $space-md;
+    @include mobile { padding: $space-sm; }
     border: 1px solid $lightGray;
     text-align: left;
     vertical-align: top;
@@ -147,6 +64,8 @@ img {
 
   th {
     font-weight: bold;
+    width: 32%;
+    @include mobile { width: 40%; }
   }
 }
 
@@ -183,11 +102,12 @@ img {
 .wrapper-masthead {
   background: #fff4da;        //header background color
   border-bottom: 2.5px solid #F3DD9B;
-  margin-bottom: 50px;
+  margin-bottom: $major-gap;
+  @include mobile { margin-bottom: $section-gap; }
 }
 
 .masthead {
-  padding: 20px 0;
+  padding: $paragraph-gap 0;
 
   @include mobile {
     text-align: center;
@@ -198,7 +118,7 @@ img {
   float: left;
   width: 70px;
   height: 70px;
-  margin-right: 15px;
+  margin-right: $space-lg;
 
   @include mobile {
     float: none;
@@ -221,60 +141,45 @@ img {
   }
 }
 
-.site-name {                         // site name
-  line-height: 1.7;
-
-  @include mobile {
-    line-height: 1.4;
-  }
-
-  a {
-    color: inherit;
-  }
-
-  margin: 0 0 0 0;                 //top right bottom left spacing of site name
-  color: $darkGray;
-  cursor: pointer;
-  font-family: $helveticaNeue;
-  font-weight: 500;
-  font-size: 28px;
+.site-name {
+  font: 500 1.75rem/1.3 $helveticaNeue;
   letter-spacing: 1px;
+  a { color: inherit; }
 }
 
-.site-description {                   // site description
-  margin: -2px 0 0 0;
+.site-description {
+  margin: $space-xs 0 0;
   color: $gray;
-  font-size: 20px;
-
-  @include mobile {
-    margin: 3px 0;
-  }
+  line-height: 1.4;
+  @include responsive-size($body-size, $meta-size);
 }
 
 nav {
   float: right;
-  margin-top: 23px; // @TODO: Vertically middle align
+  margin-top: $paragraph-gap;
   font-family: $helveticaNeue;
-  font-size: 20px;              //nav font size
+  line-height: 1.4;
+  @include responsive-size($body-size, $meta-size);
 
   @include mobile {
     float: none;
-    margin-top: 9px;
-    display: block;
-    font-size: 16px;
+    margin-top: $space-md;
+    position: relative;
   }
 
   > a,
   summary {
-    margin-left: 24px;           //nav spacing between items
+    margin-left: $card-gap;
     color: $darkGray;
     text-align: right;
     font-weight: 500;            //nav font weight, increase for bolder font
     letter-spacing: 1px;
 
     @include mobile {
-      margin: 0 10px;
-      color: $blue;
+      margin: 0 $space-sm;
+      color: $link-color;
+      display: inline-block;
+      padding: $space-sm 0;
     }
   }
 
@@ -282,6 +187,8 @@ nav {
     --dropdown-gap: 10px;
     display: inline-block;
     position: relative;
+
+    @include mobile { position: static; }
 
     summary {
       cursor: pointer;
@@ -337,36 +244,24 @@ nav {
       display: block;
       padding: 0.4rem 0.75rem;        //vertical and horizontal spacing between dropdown items
       &:hover, &:active {
-        color: #00798b;
+        color: $link-color;
       }
     }
   }
 }
 
-//
-// .main
-//
-
-.posts > .post {
-  padding-bottom: 2em;
-  border-bottom: 1px solid $lightGray;
-}
-
-.posts > .post:last-child {
-  padding-bottom: 1em;
-  border-bottom: none;
-}
-
-
 .wrapper-footer {
-  margin-top: 50px;
+  margin-top: $page-gap;
+  @include mobile { margin-top: $section-gap; }
   border-top: 2px solid #da523c;
   border-bottom: 1px solid #ddd;
   background-color: #FEFBF3;
 }
 
 footer {
-  padding: 20px 0;
+  font-size: $meta-size;
+  line-height: 1.4;
+  padding: $paragraph-gap 0;
   text-align: center;
 }
 
@@ -374,7 +269,7 @@ footer {
 // ... Otherwise it really bloats up the top of the CSS file and makes it difficult to find the start
 @import "highlights";
 @import "svg-icons";
+@import "cards";
 @import "resource-cards";
-
 @import "update-cards";
 @import "post";

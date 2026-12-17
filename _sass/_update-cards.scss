@@ -1,34 +1,13 @@
 .update-cards {
-  display: grid;
   grid-template-columns: minmax(0, 1fr);
-  grid-auto-rows: 1fr;
-  gap: 1.5rem;
-  padding-top: 1rem;
 }
 
 .update-card-link {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 25%;
+  grid-template-columns: minmax(0, 1fr) 22%;
   align-items: center;
-  gap: 1.5rem;
-  height: 100%;
-  padding: 1rem 1.375rem;
-  background: #FEFAF2;
-  border: 1px solid #929292;
-  border-radius: 1rem;
-  box-shadow: 0 4px 5px rgba(0, 0, 0, .18);
-
-  &, &:hover, &:active { color: #606060; }
-
-  &:hover {
-    border-color: #1b3050;
-    box-shadow: 0 5px 10px rgba(0, 0, 0, .24);
-  }
-
-  &:focus-visible {
-    outline: 3px solid #00798b;
-    outline-offset: 3px;
-  }
+  padding: 1.5rem 2rem;
+  gap: $card-gap;
 
   img {
     width: 100%;
@@ -39,37 +18,15 @@
 
 .update-card-body {
   min-width: 0;
-
-  h2, .update-card-meta span span {
-    overflow: hidden;
-    white-space: nowrap;
-    text-overflow: ellipsis;
-  }
-
-  h2 {
-    margin: 0;
-    color: inherit;
-    font-size: clamp(1.25rem, 2.8vw, 1.75rem);
-    line-height: 1.4;
-  }
-
-  p {
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-    overflow: hidden;
-    overflow-wrap: anywhere;
-    margin: .75rem 0 2.25rem;
-    font-size: clamp(0.875rem, 2.1vw, 1.25rem);
-    line-height: 1.45;
-    height: 2.9em;
-  }
 }
 
 .update-card-meta {
   display: flex;
-  gap: clamp(1rem, 4vw, 2.75rem);
-  font-size: 1.125rem;
+  flex-wrap: wrap;
+  gap: $space-sm $card-gap;
+  font-size: $meta-size;
+  line-height: 1.4;
+  color: $gray;
 
   > span, time {
     display: flex;
@@ -84,21 +41,7 @@
 
 .update-card-author { text-transform: uppercase; }
 
-.update-card-tags > span {
-  font-family: "Courier New", Courier, monospace;
-  font-size: 1.125rem;                 //1rem = 16px, 1.125rem = 18px, 1.25rem = 20px
-  font-weight: 600;
-  color: #00798b;
-}
-
 @media (max-width: 900px) {
-  .update-card-meta {
-    flex-wrap: wrap;
-    gap: .5rem 1rem;
-    font-size: 1rem;
-  }
-
-  .update-card-author { flex: 1; }
   .update-card-tags { flex-basis: 100%; }
 }
 
@@ -107,8 +50,7 @@
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto 1fr;
     align-items: start;
-    gap: 1rem;
-    padding: 1rem;
+    gap: $space-lg;
 
     img { grid-row: 1; }
   }
