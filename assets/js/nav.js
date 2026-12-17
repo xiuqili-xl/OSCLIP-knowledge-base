@@ -13,6 +13,15 @@ if (masthead && 'ResizeObserver' in window) {
 document.querySelectorAll('nav .nav-dropdown').forEach(function (dropdown) {
   const summary = dropdown.querySelector('summary');
   let mouseOver = false;
+  let touchInside = false;
+
+  document.addEventListener('pointerdown', function (event) {
+    const touch = event.pointerType === 'touch' || event.pointerType === 'pen';
+    touchInside = touch && dropdown.contains(event.target);
+    if (touch && !touchInside) {
+      dropdown.open = false;
+    }
+  });
 
   dropdown.addEventListener('pointerenter', function (event) {
     if (event.pointerType === 'mouse') {
@@ -38,12 +47,14 @@ document.querySelectorAll('nav .nav-dropdown').forEach(function (dropdown) {
   });
 
   dropdown.addEventListener('focusout', function (event) {
-    if (!mouseOver && !dropdown.contains(event.relatedTarget)) {
+    // A tap can blur the summary before the browser activates the link.
+    if (!touchInside && !mouseOver && !dropdown.contains(event.relatedTarget)) {
       dropdown.open = false;
     }
   });
 
   document.addEventListener('keydown', function (event) {
+    touchInside = false;
     if (event.key === 'Escape' && dropdown.open && (mouseOver || dropdown.contains(document.activeElement))) {
       if (dropdown.contains(document.activeElement)) {
         summary.focus();
