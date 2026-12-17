@@ -1,7 +1,9 @@
-name: Update or correct a resource
-description: Report a broken link, outdated information, or another issue with an existing OSCLIP entry.
+name: ✍️ Update or correct a resource
+description: Report outdated information, mistakes, or another issue with an existing resource.
+
 title: "[Resource update] "
 labels: ["resource update"]
+
 body:
   - type: markdown
     attributes:
@@ -12,7 +14,7 @@ body:
   - type: input
     id: resource
     attributes:
-      label: Resource name or OSCLIP page URL
+      label: Resource name
       description: Which entry needs an update?
     validations:
       required: true
@@ -26,12 +28,11 @@ body:
       options:
         - Broken or incorrect link
         - Resource name or description
+        - Resource discontinued or no longer available
         - Resource type or classification
         - Open science domain
         - Intended audience
         - Access, pricing, or licensing
-        - Resource discontinued or no longer available
-        - Typo or formatting error
         - Other
     validations:
       required: true
@@ -39,24 +40,15 @@ body:
   - type: textarea
     id: problem
     attributes:
-      label: What needs to be changed?
-      description: For example, which link is broken or which information is out of date?
+      label: What changes need to be made?
+      description: |
+        Please specify which information is out of date? How would you suggest correcting it? 
+        Please also include any references that would help us validate your suggestion.
     validations:
       required: true
-
-  - type: textarea
-    id: correction
-    attributes:
-      label: Suggested correction
-      description: Share a replacement link or revised wording if you have one.
-
-  - type: input
-    id: reference
-    attributes:
-      label: Supporting link or reference
-      description: Where can we verify the change?
 
   - type: textarea
     id: additional_info
     attributes:
       label: Additional information
+      description: Is there anything else you'd like us to know?

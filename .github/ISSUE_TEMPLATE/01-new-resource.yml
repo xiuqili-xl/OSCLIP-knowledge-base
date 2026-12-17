@@ -1,7 +1,9 @@
-name: Suggest a new resource
+name: 💡 Suggest a new resource
 description: Recommend an open science resource for the OSCLIP Knowledge Base.
+
 title: "[New resource] "
 labels: ["new resource"]
+
 body:
   - type: markdown
     attributes:
@@ -34,63 +36,60 @@ body:
       required: true
 
   # Keep options in sync with _data/resource_types.yml.
-  - type: dropdown
+  - type: checkboxes
     id: resource_type
     attributes:
       label: Resource type
       description: Select all that apply.
-      multiple: true
       options:
-        - Tools and Platforms
-        - Repositories and Archives
-        - Directories and Registries
-        - Guides and Handbooks
-        - Educational and Training Materials
-        - Standards and Frameworks
-        - Policies and Mandates
-        - Templates and Checklists
-        - Publications and Reports
-        - Communities and Networks
-        - Other / Unsure
+        - label: Tools and Platforms
+        - label: Repositories and Archives
+        - label: Directories and Registries
+        - label: Guides and Handbooks
+        - label: Educational and Training Materials
+        - label: Standards and Frameworks
+        - label: Policies and Mandates
+        - label: Templates and Checklists
+        - label: Publications and Reports
+        - label: Communities and Networks
+        - label: Other / Unsure
 
   # Keep options in sync with _data/os_domains.yml.
-  - type: dropdown
+  - type: checkboxes
     id: os_domain
     attributes:
       label: Open science domain
       description: Select all that apply.
-      multiple: true
       options:
-        - Open Data
-        - Open Code
-        - Open Source
-        - Open Methods
-        - Open Publishing
-        - Open Peer Review
-        - Reproducibility
-        - Other / Unsure
+        - label: Open Data
+        - label: Open Code
+        - label: Open Source
+        - label: Open Methods
+        - label: Open Publishing
+        - label: Open Peer Review
+        - label: Reproducibility
+        - label: Other / Unsure
 
   # Keep options in sync with _data/audiences.yml.
-  - type: dropdown
+  - type: checkboxes
     id: intended_audience
     attributes:
       label: Intended audience
       description: Select all that apply.
-      multiple: true
       options:
-        - Researchers
-        - Students and Trainees
-        - Educators and Trainers
-        - Librarians
-        - Data Stewards and Curators
-        - Research Software Engineers
-        - Research Support Professionals
-        - Research Administrators
-        - Publishers and Editors
-        - Research Funders
-        - Policymakers
-        - Public and Community Participants
-        - Other / Unsure
+        - label: Researchers
+        - label: Students and Trainees
+        - label: Educators and Trainers
+        - label: Librarians
+        - label: Data Stewards and Curators
+        - label: Research Software Engineers
+        - label: Research Support Professionals
+        - label: Research Administrators
+        - label: Publishers and Editors
+        - label: Research Funders
+        - label: Policymakers
+        - label: Public and Community Participants
+        - label: Other / Unsure
 
   - type: textarea
     id: access
