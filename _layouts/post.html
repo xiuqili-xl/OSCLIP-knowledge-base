@@ -54,6 +54,6 @@ layout: default
     <dd><time datetime="{{ updated | date: '%Y-%m-%d' }}">{{ updated | date: "%b %-d, %Y" }}</time></dd>
   </dl>
 
-  <a class="post-back" href="{{ '/updates/' | relative_url }}">&larr; Back to Updates</a>
+  <a class="back-link" href="{{ '/updates/' | relative_url }}">&larr; Back to Updates</a>
   {% include disqus.html %}
 </article>

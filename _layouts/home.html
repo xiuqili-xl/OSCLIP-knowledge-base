@@ -49,7 +49,7 @@ layout: default
           <p class="resource-card-description">{{ resource.description | escape }}</p>
           <ul class="resource-card-domains" aria-label="Open science domains" role="list">
             {% for domain in resource.os_domain %}
-              <li><a href="?domain={{ domain | url_encode }}" data-domain="{{ domain | escape }}">#{{ domain | escape }}</a></li>
+              <li data-domain="{{ domain | escape }}">#{{ domain | escape }}</li>
             {% endfor %}
           </ul>
         </div>

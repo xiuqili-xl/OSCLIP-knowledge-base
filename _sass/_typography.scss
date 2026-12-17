@@ -44,7 +44,11 @@ li > ul { list-style-type: circle; }
 a {
   color: $link-color;
   text-decoration: none;
-  &:hover { text-decoration: underline; }
+  transition: color 0.2s ease;
+
+  &:hover {
+    color: #1B3050;
+  }
 }
 
 :focus-visible {
@@ -52,10 +56,22 @@ a {
   outline-offset: 3px;
 }
 
-.reading a, .resource-home-intro a, .resource-card-domains a {
+.reading a {
   text-decoration: underline;
   text-underline-offset: .15em;
   &:hover { text-decoration-thickness: .12em; }
+}
+
+.reading .back-link {
+  display: inline-block;
+  font-size: 1.5rem;
+  font-weight: 600;
+  text-decoration: none;
+  margin-top: $major-gap;
+
+  @include mobile {
+    margin-top: $section-gap;
+  }
 }
 
 blockquote {

@@ -42,10 +42,3 @@
     dd + dt { margin-top: $space-md; }
   }
 }
-
-.post-back {
-  display: inline-block;
-  font-weight: 500;
-  margin-top: $major-gap;
-  @include mobile { margin-top: $section-gap; }
-}

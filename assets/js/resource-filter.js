@@ -24,9 +24,6 @@
 
     updateToggle();
     if (window.ResizeObserver) new ResizeObserver(updateToggle).observe(card);
-    domains.addEventListener('focusin', event => {
-      if (event.target.offsetTop > domains.offsetTop + domains.clientHeight && card.classList.contains('is-collapsed')) toggle.click();
-    });
   });
 
   const filters = document.querySelector('.resource-filters');
@@ -78,13 +75,6 @@
     timer = setTimeout(applyFilters, 100);
   });
   domain.addEventListener('change', applyFilters);
-  document.querySelector('.resource-cards').addEventListener('click', event => {
-    const tag = event.target.closest('[data-domain]');
-    if (!tag || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    domain.value = tag.dataset.domain;
-    applyFilters();
-  });
   empty.querySelector('button').addEventListener('click', () => {
     search.value = domain.value = '';
     applyFilters();
