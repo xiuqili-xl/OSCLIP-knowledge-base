@@ -279,6 +279,7 @@ nav {
   }
 
   .nav-dropdown {
+    --dropdown-gap: 10px;
     display: inline-block;
     position: relative;
 
@@ -307,12 +308,22 @@ nav {
       z-index: 1;
       width: 16rem;
       max-width: calc(100vw - 2rem);
-      margin: 0;
+      margin: var(--dropdown-gap) 0 0 0; //spacing around dropdown menu
       padding: 0.25rem 0;
       list-style: none;
       text-align: left;
       background: #FEFAF2;          //dropdown menu background color
       border: 2px solid #bababa;
+
+      // Let the pointer cross the gap without leaving the dropdown.
+      &::before {
+        content: "";
+        position: absolute;
+        bottom: 100%;
+        left: 0;
+        right: 0;
+        height: calc(var(--dropdown-gap) + 2px);
+      }
 
       @include mobile {
         right: auto;
