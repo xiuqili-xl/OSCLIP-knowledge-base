@@ -1,3 +1,15 @@
+// Measure before enabling stickiness so the header never covers section links.
+const masthead = document.querySelector('.wrapper-masthead');
+if (masthead && 'ResizeObserver' in window) {
+  const root = document.documentElement;
+  const updateHeight = () => {
+    root.style.setProperty('--masthead-height', masthead.getBoundingClientRect().height + 'px');
+  };
+  updateHeight();
+  root.classList.add('masthead-measured');
+  new ResizeObserver(updateHeight).observe(masthead, { box: 'border-box' });
+}
+
 document.querySelectorAll('nav .nav-dropdown').forEach(function (dropdown) {
   const summary = dropdown.querySelector('summary');
   let mouseOver = false;

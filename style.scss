@@ -106,6 +106,17 @@ img {
   @include mobile { margin-bottom: $section-gap; }
 }
 
+@media screen and (min-width: $desktop-width) {
+  // Keep anchor targets clear of the header, even when its contents wrap.
+  html { scroll-padding-top: var(--masthead-height, 0px); }
+
+  .masthead-measured .wrapper-masthead {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+}
+
 .masthead {
   padding: $paragraph-gap 0;
 

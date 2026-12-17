@@ -36,7 +36,7 @@
   &__desktop { display: none; }
 }
 
-@media screen and (min-width: 64rem) {
+@media screen and (min-width: $desktop-width) {
   .info-page:not(.info-page--single) {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 17rem;
@@ -51,8 +51,8 @@
     grid-area: 2 / 2;
     align-self: start;
     position: sticky;
-    top: $space-lg;
-    max-height: calc(100vh - 2rem);
+    top: calc(var(--masthead-height, 0px) + #{$space-lg});
+    max-height: calc(100vh - var(--masthead-height, 0px) - #{2 * $space-lg});
     overflow-y: auto;
     padding: $space-sm;
 
