@@ -9,10 +9,10 @@
 
 - name: Get Involved
   subitem:
-    - name: Meet our contributors
-      url_internal: /contributors/
     - name: Learn how to contribute
       url_internal: /contribute-how/
+    - name: Meet our contributors
+      url_internal: /contributors/
 
 - name: About
   url_internal: /about

@@ -6,16 +6,12 @@ This README file, currently, serves as a note taking document during development
 
 ## Keep in mind
 
-* Look into [configuring issue template](https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/configuring-issue-templates-for-your-repository)
-    * Inputing new resource
-    * Updating or correcting an existing resource
 * Google analytics in config.yml -- set up in config file before user testing starts
 * Social media in the footer -- set up in config.yml
 * Copyright and licensing?
-* Have a section on how to contribute? (aka CONTRIBUTING.md) 
-    * Investigate automated workflow through GitHub actions for submitting new resources?
+* Add a CONTRIBUTING.md, and differentiate it from the public-facing how to contribute page?
 * Notes for maintainers: controlled vocabulary
-* Resources to add before user testing: Crossref, Datacite, 
+* Other resources that came to mind: Crossref, Datacite, 
 
 
 ## Reference 

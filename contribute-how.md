@@ -9,7 +9,7 @@ section_nav: true
 
 The OSCLIP Knowledge Base is a community-driven effort to help researchers, librarians, information professionals, and other members of the research community discover and use open science resources. We rely on community contributions to keep the Knowledge Base relevant, accurate, and up to date. Whether you want to share a useful resource, spotted an error, or have an idea for improving the website, we welcome your contributions! No technical expertise or prior involvment with OSCLIP is required.
 
-The primary, and preferred, way to contribute is through the GitHub forms linked below. Submitting a form requires a GitHub account, and submissions are publicly visible. If you don't have a GitHub account or prefer to share your feedback privately, please email **[ADD ADDRESS]**.
+The primary, and preferred, way to contribute is through the GitHub forms linked below. Submitting a form requires a GitHub account, and submissions are publicly visible. If you don't have a GitHub account or prefer to share your feedback privately, please **[Email or complete form]**.
 
 **Please note** that the OSCLIP Knowledge Base is maintained by community volunteers who contribute their teim and expertise alongside other commitments. As a result, reviewing submissions and making updates may take some time. We appreciate your patience and support!
 
