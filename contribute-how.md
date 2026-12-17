@@ -1,7 +1,10 @@
 ---
-layout: default
+layout: page
+
 title: How to contribute
 permalink: /contribute-how/
+
+section_nav: true
 ---
 
 The OSCLIP Knowledge Base is a community-driven effort to help researchers, librarians, information professionals, and other members of the research community discover and use open science resources. We rely on community contributions to keep the Knowledge Base relevant, accurate, and up to date.

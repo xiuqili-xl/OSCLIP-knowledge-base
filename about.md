@@ -1,7 +1,10 @@
 ---
-layout: default
+layout: page
+
 title: About
 permalink: /about/
+
+section_nav: true
 ---
 
 ## About the Knowledge Base

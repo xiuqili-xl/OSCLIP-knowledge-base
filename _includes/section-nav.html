@@ -1,0 +1,26 @@
+{% comment %}Use the IDs assigned by Kramdown, including suffixes for repeated headings.{% endcomment %}
+{% assign sections = content | split: '<h2 ' %}
+{% assign link_count = 0 %}
+{% capture links %}
+  {% for section in sections offset:1 %}
+    {% assign tag = section | split: '>' | first | prepend: ' ' %}
+    {% unless tag contains ' id="' %}{% continue %}{% endunless %}
+    {% assign anchor = tag | split: ' id="' | last | split: '"' | first %}
+    {% assign heading = section | split: '</h2>' | first | prepend: '<h2 ' | strip_html | strip %}
+    {% if heading == empty or anchor == empty %}{% continue %}{% endif %}
+    {% assign link_count = link_count | plus: 1 %}
+    <li><a href="#{{ anchor | escape_once }}">{{ heading | escape_once }}</a></li>
+  {% endfor %}
+{% endcapture %}
+{% if link_count >= 2 %}
+  <nav class="section-nav" aria-label="On this page">
+    <div class="section-nav__desktop">
+      <p>On this page</p>
+      <ul>{{ links }}</ul>
+    </div>
+    <details>
+      <summary>On this page</summary>
+      <ul>{{ links }}</ul>
+    </details>
+  </nav>
+{% endif %}

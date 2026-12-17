@@ -1,0 +1,16 @@
+---
+layout: default
+---
+{% capture navigation %}{% if page.section_nav %}{% include section-nav.html %}{% endif %}{% endcapture %}
+{% assign navigation = navigation | strip %}
+
+<div class="info-page{% if navigation == empty %} info-page--single{% endif %}">
+  
+  <h1 class="page-title">{{ page.title | escape }}</h1>
+  {{ navigation }}
+  
+  <article class="reading">
+    {{ content }}
+  </article>
+
+</div>

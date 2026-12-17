@@ -1,0 +1,67 @@
+// Match the centered reading container, including its existing outer gutters.
+.info-page {
+  max-width: $reading-width - 2 * $space-lg;
+  margin: 0 auto;
+  overflow-wrap: anywhere;
+
+  .reading > :first-child { margin-top: 0; }
+  h2 { scroll-margin-top: $space-lg; }
+}
+
+.section-nav {
+  font-size: 1.1rem;
+  line-height: 1.4;
+  margin-bottom: $card-gap;
+
+  p, summary {
+    margin: 0;
+    font-weight: 700;
+  }
+
+  summary { cursor: pointer; }
+  ul {
+    list-style: none;
+    margin: $space-md 0 0;
+    padding-left: $space-lg;
+    border-left: 2px solid #ccc;
+  }
+
+  li + li { margin-top: $space-md; }
+  a {
+    display: block;
+    color: #176961;
+    &:hover, &:focus-visible { text-decoration: underline; }
+  }
+
+  &__desktop { display: none; }
+}
+
+@media screen and (min-width: 64rem) {
+  .info-page:not(.info-page--single) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 17rem;
+    column-gap: $column-gap;
+    max-width: none;
+
+    .page-title { grid-column: 1 / -1; }
+    .reading { grid-area: 2 / 1; }
+  }
+
+  .section-nav {
+    grid-area: 2 / 2;
+    align-self: start;
+    position: sticky;
+    top: $space-lg;
+    max-height: calc(100vh - 2rem);
+    overflow-y: auto;
+    padding: $space-sm;
+
+    details { display: none; }
+    &__desktop { display: block; }
+    p {
+      font-size: 1.1rem;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+    }
+  }
+}
