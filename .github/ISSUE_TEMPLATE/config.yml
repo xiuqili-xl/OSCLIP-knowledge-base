@@ -1,5 +1,8 @@
+# This page configures the issue templates
+# Need to update url if we move repo to a different org or user account
+
 blank_issues_enabled: false
 contact_links:
   - name: How to contribute
-    url_internal: /contribute-how/
+    url: https://xiuqili-xl.github.io/OSCLIP-knowledge-base/contribute-how/
     about: Read more about how to get involved.
