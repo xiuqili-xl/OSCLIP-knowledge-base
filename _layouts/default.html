@@ -20,7 +20,7 @@
     {% include header.html %}
 
     <div id="main" role="main" class="container">
-      {% if page.layout == "default" or page.layout == "home" %}
+      {% if page.layout == "default" or page.layout == "home" or page.layout == "updates" %}
         <h1 class="page-title">{{ page.title | escape }}</h1>
       {% endif %}
       {{ content }}

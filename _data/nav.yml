@@ -1,5 +1,5 @@
 # This page contains the navigation links. Links in the menu bar will be displayed in the order they are listed here.
-# Use url_internal for a direct link or children for a dropdown of links.
+# Use url_internal for a direct link or subitem for a dropdown of links.
 
 - name: Resources
   url_internal: /

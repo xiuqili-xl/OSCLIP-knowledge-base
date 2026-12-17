@@ -1,0 +1,44 @@
+---
+layout: default
+---
+
+{{ content }}
+
+<div class="update-cards">
+  {% for post in site.posts %}
+    {% assign preview = post.post_excerpt | strip %}
+    {% if preview == empty %}
+      {% assign preview = post.excerpt | strip_html | normalize_whitespace %}
+    {% endif %}
+    {% assign thumbnail = post.post_image | strip | default: "/images/posts/example-blog-image.jpg" %}
+    <article class="update-card">
+      <a class="update-card-link" href="{{ post.url | relative_url | escape }}" aria-labelledby="update-title-{{ forloop.index }}">
+        <div class="update-card-body">
+          <h2 id="update-title-{{ forloop.index }}">{{ post.title | escape }}</h2>
+          <p>{{ preview | escape_once }}</p>
+          <div class="update-card-meta">
+            {% if post.author and post.author != empty %}
+              <span class="update-card-author">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="6" r="5"/><path d="M3 23v-3a9 8 0 0 1 18 0v3z"/></svg>
+                <span>{{ post.author | join: ", " | escape }}</span>
+              </span>
+            {% endif %}
+            <time datetime="{{ post.date | date_to_xmlschema }}">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 10h20v10q0 2-2 2H4q-2 0-2-2zM2 8V6q0-2 2-2h2V1h2v3h8V1h2v3h2q2 0 2 2v2z"/></svg>
+              {{ post.date | date: "%b %-d, %Y" }}
+            </time>
+            {% if post.post_tags and post.post_tags != empty %}
+              <span class="update-card-tags">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M2 2h10l11 11-10 10L2 12zm5 3a2 2 0 1 0 0 4 2 2 0 1 0 0-4"/></svg>
+                <span>{{ post.post_tags | join: ", " | escape }}</span>
+              </span>
+            {% endif %}
+          </div>
+        </div>
+        <img src="{{ thumbnail | relative_url | escape }}" alt="{% if post.post_image and post.post_image != empty %}{{ post.post_image_alt | escape }}{% endif %}" loading="lazy">
+      </a>
+    </article>
+  {% else %}
+    <p>No posts yet.</p>
+  {% endfor %}
+</div>

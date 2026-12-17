@@ -7,13 +7,53 @@ layout: default
     <h1>{{ page.title | escape }}</h1>
   {% endif %}
 
+  <p class="post-byline">
+    {% if page.author and page.author != empty %}
+      {{ page.author | array_to_sentence_string | escape }} &bull;
+    {% endif %}
+    <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%b %-d, %Y" }}</time>
+  </p>
+
+  {% assign image_path = page.post_image | strip %}
+  {% if page.post_image_show == true and image_path != empty %}
+    <figure class="post-image">
+      <img src="{{ image_path | relative_url | escape }}" alt="{{ page.post_image_alt | escape }}">
+      {% assign credit = page.post_image_source | strip %}
+      {% if credit != empty %}
+        <figcaption>{{ credit | markdownify }}</figcaption>
+      {% endif %}
+    </figure>
+  {% endif %}
+
   <div class="entry">
     {{ content }}
   </div>
 
-  <div class="date">
-    Written on {{ page.date | date: "%B %e, %Y" }}
-  </div>
+  {% assign updated = page.post_updated | default: page.date %}
+  {% assign tags = page.post_tags | join: ", " | strip %}
+  {% capture related_links -%}
+    {% assign separator = "" -%}
+    {% for slug in page.post_resources -%}
+      {% assign resource = site.resources | where: "slug", slug | first -%}
+      {% if resource -%}
+        {{ separator }}<a href="{{ resource.url | relative_url | escape }}">{{ resource.resource_abbr | default: resource.resource_name | escape }}</a>
+        {%- assign separator = ", " -%}
+      {% endif -%}
+    {% endfor -%}
+  {%- endcapture %}
+  <dl class="post-metadata">
+    {% if tags != empty %}
+      <dt>Tags</dt>
+      <dd>{{ tags | escape }}</dd>
+    {% endif %}
+    {% if related_links != empty %}
+      <dt>Related resources</dt>
+      <dd>{{ related_links }}</dd>
+    {% endif %}
+    <dt>Last updated</dt>
+    <dd><time datetime="{{ updated | date: '%Y-%m-%d' }}">{{ updated | date: "%b %-d, %Y" }}</time></dd>
+  </dl>
 
+  <a class="post-back" href="{{ '/updates/' | relative_url }}">&larr; Back to Updates</a>
   {% include disqus.html %}
 </article>

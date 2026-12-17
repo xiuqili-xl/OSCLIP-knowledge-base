@@ -1,9 +1,5 @@
 ---
-layout: default
+layout: updates
 title: Blogs and Posts
 permalink: /updates/
 ---
-
-Add cards for blog posts
-
-<br>
