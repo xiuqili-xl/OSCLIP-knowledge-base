@@ -8,15 +8,14 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thank you for helping us improve the OSCLIP Knowledge Base!
-        We welcome feedback about the website's functionality, design, accessibility, and overall user experience.
+        Thank you for helping us improve the OSCLIP Knowledge Base! We welcome feedback about the website's functionality, design, accessibility, and overall user experience.
 
         If your feedback concerns a specific resource, please use one of the following forms instead:
 
         - [Suggest a new resource](https://github.com/xiuqili-xl/OSCLIP-knowledge-base/issues/new?template=01-new-resource.yml)
         - [Update or correct an existing resource](https://github.com/xiuqili-xl/OSCLIP-knowledge-base/issues/new?template=02-resource-update.yml)
 
-        Feel free to skip any optional questions.
+        Our team will review your suggestion and update the knowledge base accordingly. *Feel free to skip any optional questions.*
 
   - type: dropdown
     id: feedback_type
